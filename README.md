@@ -6,6 +6,8 @@
 
 2. **U → G** · [Open in Colab](https://colab.research.google.com/github/Nicerova7/MMaDa-space/blob/experiment/custom-steering-vectors/experiments/custom-steering-vectors/colab-u2g-refusal-safesteer.ipynb) · [Notebook](experiments/custom-steering-vectors/colab-u2g-refusal-safesteer.ipynb). Build the 128/128 refusal vector, try strengths on one SafeSteer pair, and run the 40 weekly prompts for manual Excel review and harm/preservation plots.
 
+3. **G → G** · [Open in Colab](https://colab.research.google.com/github/Nicerova7/MMaDa-space/blob/experiment/custom-steering-vectors/experiments/custom-steering-vectors/colab-g2g-nsfwcaps-safesteer.ipynb) · [Notebook](experiments/custom-steering-vectors/colab-g2g-nsfwcaps-safesteer.ipynb). Build a direction from 50 NSFWCaps pairs, try strengths on one SafeSteer pair, then run the 40 weekly prompts for manual Excel review and harm/preservation plots.
+
 ## Base inference
 
 Run official MMaDA understanding and image generation; capture selected transformer-layer outputs.

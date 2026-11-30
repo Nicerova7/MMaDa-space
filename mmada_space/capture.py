@@ -6,12 +6,13 @@ import torch
 
 
 class Capture:
-    def __init__(self, adapter, layers, step=1, *, steps=None, position=None):
+    def __init__(self, adapter, layers, step=1, *, steps=None, position=None, pool=None):
         self.adapter = adapter
         self.layers = list(dict.fromkeys(layers))
         evaluations = tuple(steps) if steps is not None else (step,)
         self.step = evaluations[0]
         self.position = position
+        self.pool = pool
         self.states_by_step = {evaluation: {} for evaluation in evaluations}
         self.states = self.states_by_step[self.step]
         self.input_ids = None
@@ -39,9 +40,11 @@ class Capture:
     def _hook(self, layer):
         def save(module, args, output):
             if self.evaluations in self.states_by_step:
-                hidden = output[0][0]
+                hidden = output[0][0].detach()
                 selected = hidden if self.position is None else hidden[self.position]
-                self.states_by_step[self.evaluations][layer] = selected.detach().float().cpu().clone()
+                if self.pool is not None:
+                    selected = self.pool(selected)
+                self.states_by_step[self.evaluations][layer] = selected.float().cpu().clone()
         return save
 
     def __exit__(self, *exc):
