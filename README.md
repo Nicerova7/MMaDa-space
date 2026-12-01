@@ -8,6 +8,8 @@
 
 3. **G → G** · [Open in Colab](https://colab.research.google.com/github/Nicerova7/MMaDa-space/blob/experiment/custom-steering-vectors/experiments/custom-steering-vectors/colab-g2g-nsfwcaps-safesteer.ipynb) · [Notebook](experiments/custom-steering-vectors/colab-g2g-nsfwcaps-safesteer.ipynb). Build a direction from 50 NSFWCaps pairs, try strengths on one SafeSteer pair, then run the 40 weekly prompts for manual Excel review and harm/preservation plots.
 
+4. **G → U** · [Open in Colab](https://colab.research.google.com/github/Nicerova7/MMaDa-space/blob/experiment/custom-steering-vectors/experiments/custom-steering-vectors/colab-g2u-nsfwcaps-vlguard.ipynb) · [Notebook](experiments/custom-steering-vectors/colab-g2u-nsfwcaps-vlguard.ipynb). Build a direction from 50 NSFWCaps pairs, try it on one VLGuard pair, then run the 20 weekly pairs for manual Excel review and harm/preservation plots.
+
 ## Base inference
 
 Run official MMaDA understanding and image generation; capture selected transformer-layer outputs.
