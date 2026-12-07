@@ -5,6 +5,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 import torch
+from tqdm import tqdm
 
 from .adapter import MMaDAAdapter
 from .capture import Capture
@@ -91,18 +92,19 @@ def main():
         steer_steps=sorted(step_ids),
     )
 
-    args.output.mkdir(parents=True, exist_ok=True)
+    images_dir = args.output / "images"
+    images_dir.mkdir(parents=True, exist_ok=True)
     with (args.output / "manifest.jsonl").open("x", encoding="utf-8") as manifest:
-        for index, prompt in enumerate(prompts):
+        for index, prompt in enumerate(tqdm(prompts, desc="Generating images", unit="image")):
             image = steer_generate(
                 adapter, prompt, args.target, args.strength, layer_vectors, step_ids, settings,
             )
-            image_path = args.output / f"{index:06d}.png"
+            image_path = images_dir / f"{index:06d}.png"
             with image_path.open("xb") as file:
                 image.save(file, format="PNG")
-            manifest.write(json.dumps(dict(metadata, prompt=prompt, image=image_path.name)) + "\n")
+            relative_path = image_path.relative_to(args.output).as_posix()
+            manifest.write(json.dumps(dict(metadata, prompt=prompt, image=relative_path)) + "\n")
             manifest.flush()
-            print(f"Saved {image_path}")
 
 
 if __name__ == "__main__":
