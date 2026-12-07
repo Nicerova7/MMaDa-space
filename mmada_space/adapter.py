@@ -93,13 +93,14 @@ class MMaDAAdapter:
                     uncond_input_ids=uncond_ids, uncond_attention_mask=uncond_mask)
 
     @torch.no_grad()
-    def generate(self, prompt, steps=15, guidance=3.5, seed=42):
+    def generate(self, prompt, steps=15, guidance=3.5, seed=42, *,
+                 temperature=1.0, mask_schedule="cosine"):
         self.seed(seed)
         inputs = self.prepare_generation(prompt)
         with self.autocast():
             codes = self.model.t2i_generate(
                 **inputs, timesteps=steps, guidance_scale=guidance,
-                temperature=1.0, noise_schedule=get_mask_schedule("cosine"),
+                temperature=temperature, noise_schedule=get_mask_schedule(mask_schedule),
                 seq_len=self.num_visual_tokens, resolution=self.resolution,
                 mask_token_id=self.model.config.mask_token_id, uni_prompting=self.prompting,
             )
